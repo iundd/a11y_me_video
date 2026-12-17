@@ -1,6 +1,7 @@
 <?php
 
-use TYPO3\CMS\Core\Resource\File;
+use TYPO3\CMS\Core\Resource\FileType;
+use TYPO3\CMS\Core\Schema\Struct\SelectItem;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 
 defined('TYPO3') || die();
@@ -54,7 +55,7 @@ call_user_func(function () {
                 'minitems' => '0',
                 'overrideChildTca' => [
                     'types' => [
-                        File::FILETYPE_AUDIO => [
+                        FileType::AUDIO->value => [
                             'showitem' => '--palette--;;filePalette',
                         ],
                     ],
@@ -85,7 +86,7 @@ call_user_func(function () {
                 'minitems' => '0',
                 'overrideChildTca' => [
                     'types' => [
-                        File::FILETYPE_TEXT => [
+                        FileType::TEXT->value => [
                             'showitem' => '--palette--;;filePalette',
                         ],
                     ],
@@ -158,7 +159,7 @@ call_user_func(function () {
                 'minitems' => '1',
                 'overrideChildTca' => [
                     'types' => [
-                        File::FILETYPE_VIDEO => [
+                        FileType::VIDEO->value => [
                             'showitem' => '--palette--;;filePalette',
                         ],
                     ],
@@ -190,7 +191,7 @@ call_user_func(function () {
                 'minitems' => '0',
                 'overrideChildTca' => [
                     'types' => [
-                        File::FILETYPE_IMAGE => [
+                        FileType::IMAGE->value => [
                             'showitem' => '--palette--;;filePalette,crop',
                         ],
                     ],
@@ -208,7 +209,7 @@ call_user_func(function () {
                 'minitems' => '0',
                 'overrideChildTca' => [
                     'types' => [
-                        File::FILETYPE_VIDEO => [
+                        FileType::VIDEO->value => [
                             'showitem' => '--palette--;;filePalette',
                         ],
                     ],
@@ -226,7 +227,7 @@ call_user_func(function () {
                 'minitems' => '0',
                 'overrideChildTca' => [
                     'types' => [
-                        File::FILETYPE_VIDEO => [
+                        FileType::VIDEO->value => [
                             'showitem' => '--palette--;;filePalette',
                         ],
                     ],
@@ -343,7 +344,7 @@ call_user_func(function () {
                 'minitems' => '0',
                 'overrideChildTca' => [
                     'types' => [
-                        File::FILETYPE_VIDEO => [
+                        FileType::VIDEO->value => [
                             'showitem' => '--palette--;;filePalette',
                         ],
                     ],
@@ -369,39 +370,23 @@ call_user_func(function () {
     ];
     ExtensionManagementUtility::addTCAcolumns('tt_content', $tempColumns);
 
-    \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addTcaSelectItemGroup(
+    ExtensionManagementUtility::addTcaSelectItemGroup(
         'tt_content',
         'CType',
         'a11y_me_video',
         $llFile . 'tt_content.CType.div._a11ymevideo_',
     );
-    \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addTcaSelectItem(
+    ExtensionManagementUtility::addTcaSelectItem(
         'tt_content',
         'CType',
-        [
-            // title
-            $llFile . 'tt_content.CType.a11ymevideo_videoplayer',
-            // plugin signature: extkey_identifier
-            'a11ymevideo_videoplayer',
-            // icon identifier
-            'tx_a11ymevideo_videoplayer',
-            'a11y_me_video',
-        ],
+        new SelectItem(type: 'select', label: $llFile . 'tt_content.CType.a11ymevideo_videoplayer', value: 'a11ymevideo_videoplayer', icon: 'tx_a11ymevideo_videoplayer', group: 'a11y_me_video'),
         'textmedia',
         'after'
     );
-    \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addTcaSelectItem(
+    ExtensionManagementUtility::addTcaSelectItem(
         'tt_content',
         'CType',
-        [
-            // title
-            $llFile . 'tt_content.CType.a11ymevideo_videoplayer2',
-            // plugin signature: extkey_identifier
-            'a11ymevideo_videoplayer2',
-            // icon identifier
-            'tx_a11ymevideo_videoplayer',
-            'a11y_me_video',
-        ],
+        new SelectItem(type: 'select', label: $llFile . 'tt_content.CType.a11ymevideo_videoplayer2', value: 'a11ymevideo_videoplayer2', icon: 'tx_a11ymevideo_videoplayer', group: 'a11y_me_video'),
         'textmedia',
         'after'
     );

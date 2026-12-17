@@ -29,14 +29,15 @@
         }
     ],
     "require": {
-        "typo3/cms-backend": "^12.4 || ^13.2",
-        "typo3/cms-core": "^12.4 || ^13.2",
-        "typo3/cms-extbase": "^12.4 || ^13.2",
-        "typo3/cms-fluid": "^12.4 || ^13.2",
-        "typo3/cms-frontend": "^12.4 || ^13.2",
-        "typo3/cms-filelist": "^12.4 || ^13.2",
-        "typo3/cms-fluid-styled-content": "^12.4 || ^13.2",
-        "typo3/cms-rte-ckeditor": "^12.4 || ^13.2"
+        "php": "^8.2",
+        "typo3/cms-backend": "^13.4 || ^14.3",
+        "typo3/cms-core": "^13.4 || ^14.3",
+        "typo3/cms-extbase": "^13.4 || ^14.3",
+        "typo3/cms-fluid": "^13.4 || ^14.3",
+        "typo3/cms-frontend": "^13.4 || ^14.3",
+        "typo3/cms-filelist": "^13.4 || ^14.3",
+        "typo3/cms-fluid-styled-content": "^13.4 || ^14.3",
+        "typo3/cms-rte-ckeditor": "^13.4 || ^14.3"
     },
     "require-dev": {
         "typo3/cms-composer-installers": "^5.0",
